@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The probe has no resources at all: one activity, no layout, no icon. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="aopc.osarch.probe"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="36" />
+
+    <application android:label="AOPC Build Tester" android:extractNativeLibs="true">
+        <activity
+            android:name=".ProbeActivity"
+            android:exported="true"
+            android:label="AOPC Build Tester">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!--
+            The Vulkan 1.0 question, in a process of its own.
+
+            A 1.0 instance may not ask for a 1.1 command, and the loader used
+            to call a pointer it had never filled in: the process died with
+            SIGSEGV at address 0.  A separate process keeps that question
+            away from the report.
+        -->
+        <activity
+            android:name=".Vulkan10Activity"
+            android:exported="false"
+            android:process=":vulkan10"
+            android:label="AOPC Build Tester 1.0" />
+    </application>
+</manifest>
